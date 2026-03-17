@@ -1,20 +1,18 @@
-import asyncio
-from converters import *
+from converters import RateProvider, CurrencyConverter
 
-def main():    
-    amount = int(input('Введите значение в USD: \n'))
-    
-    converter = UsdRubConverter()
-    print(f"{amount} USD to RUB: {converter.convert_usd_to_rub(amount)}")
-    
-    converter = UsdEurConverter()
-    print(f"{amount} USD to EUR: {converter.convert_usd_to_eur(amount)}")
-    
-    converter = UsdGbpConverter()
-    print(f"{amount} USD to GBP: {converter.convert_usd_to_gbp(amount)}")
-    
-    converter = UsdCnyConverter()
-    print(f"{amount} USD to CNY: {converter.convert_usd_to_cny(amount)}")
+SUPPORTED_CURRENCIES = ["RUB", "EUR", "GBP", "CNY"]
+
+
+def main():
+    amount = int(input("Введите значение в USD: \n"))
+
+    rate_provider = RateProvider()
+    converter = CurrencyConverter(rate_provider)
+
+    for currency in SUPPORTED_CURRENCIES:
+        result = converter.convert(amount, currency)
+        print(f"{amount} USD to {currency}: {result:.2f}")
+
 
 if __name__ == "__main__":
     main()

@@ -1,18 +1,12 @@
-from abc import ABC, abstractmethod
+from converters.rate_provider import RateProvider
 
-class CurrencyConverter(ABC):
-    @abstractmethod
-    def convert_usd_to_eur(self, amount):
-        pass
 
-    @abstractmethod
-    def convert_usd_to_gbp(self, amount):
-        pass
+class CurrencyConverter:
+    """Конвертирует сумму из USD в целевую валюту."""
 
-    @abstractmethod
-    def convert_usd_to_rub(self, amount):
-        pass
+    def __init__(self, rate_provider: RateProvider):
+        self._rate_provider = rate_provider
 
-    @abstractmethod
-    def convert_usd_to_cny(self, amount):
-        pass
+    def convert(self, amount: float, target_currency: str) -> float:
+        rate = self._rate_provider.get_rate(target_currency)
+        return amount * rate
